@@ -1,0 +1,7 @@
+/* Minimal element defaults so consuming pages inherit the brand voice. */
+body{font-family:var(--font-sans);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-body);background:var(--surface-page);-webkit-font-smoothing:antialiased}
+body,p,li,h1,h2,h3,h4,span,div,a,summary{hyphens:none;-webkit-hyphens:none}
+.nb{white-space:nowrap}
+a{color:var(--vnb-gold);text-decoration:none;transition:color var(--dur-fast)}
+a:hover{color:var(--vnb-gold-ink)}
+img{display:block;max-width:100%}

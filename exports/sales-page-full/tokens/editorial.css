@@ -1,0 +1,43 @@
+/* EDITORIAL — the primary visual system. Direction 01, chosen 2026-08.
+   The direct-response tokens in colors.css remain for the legacy site recreations. */
+:root{
+  /* grounds */
+  --ed-bone:#fbfaf8;        /* @kind color */
+  --ed-paper:#f4f0e6;       /* @kind color */
+  --ed-ink:#17150f;         /* @kind color */
+  --ed-ink-pane:#17150f;    /* @kind color */
+
+  /* text */
+  --ed-text:#17150f;          /* @kind color */
+  --ed-text-body:#322d25;     /* @kind color */
+  --ed-text-secondary:#5a5346;/* @kind color */
+  --ed-text-faint:#8c8474;    /* @kind color */
+  --ed-text-on-dark:#f4f0e6;  /* @kind color */
+  --ed-text-on-dark-dim:#a9a192; /* @kind color */
+
+  /* accent */
+  --ed-gold:#a8905a;        /* @kind color */
+  --ed-gold-on-dark:#c9a96e;/* @kind color */
+
+  /* structure */
+  --ed-rule:#dcd6c8;        /* @kind color */
+  --ed-rule-dark:rgba(244,240,230,.14); /* @kind color */
+
+  /* measure */
+  --ed-margin:56px;         /* @kind spacing */
+  --ed-section:120px;       /* @kind spacing */
+  --ed-index-col:64px;      /* @kind spacing */
+  --ed-gap:80px;            /* @kind spacing */
+
+  /* type */
+  --ed-display:104px;       /* @kind font */
+  --ed-display-tight:-.035em; /* @kind font */
+  --ed-display-lh:.92;      /* @kind font */
+  --ed-h2:44px;             /* @kind font */
+  --ed-h3:22px;             /* @kind font */
+  --ed-accent-serif:38px;   /* @kind font */
+  --ed-body:14.5px;         /* @kind font */
+  --ed-body-lh:1.85;        /* @kind font */
+  --ed-label:10.5px;        /* @kind font */
+  --ed-label-track:.22em;   /* @kind font */
+}

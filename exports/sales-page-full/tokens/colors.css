@@ -1,0 +1,49 @@
+/* Viet Nguyen Branding — colour tokens. Extracted from vietnguyenbranding.com source. */
+:root{
+  /* base neutrals */
+  --vnb-ink:#282828;
+  --vnb-ink-deep:#1a1a1a;
+  --vnb-white:#ffffff;
+  --vnb-surface-warm:#f8f7f4;
+  --vnb-surface-cool:#f5f5f5;
+  --vnb-surface-cream:#f5f2eb;
+  --vnb-surface-gold-tint:#fffbf4;
+  --vnb-line:#eeeeee;
+  --vnb-line-strong:#d4d4d2;
+  --vnb-line-warm:#e2dcd0;
+  --vnb-text-secondary:#5d5d61;
+  --vnb-text-muted:#777777;
+  --vnb-text-faint:#999999;
+
+  /* gold family — the single accent */
+  --vnb-gold:#c9a96e;          /* web accent, CTA fill, rules, markers */
+  --vnb-gold-soft:#c8b89a;     /* eyebrow on dark, underline, quiet label */
+  --vnb-gold-bright:#ebc64d;   /* social/print accent only, max 5% of a design */
+  --vnb-gold-deep:#8c6c41;     /* atelier button fill */
+  --vnb-gold-hover:#9d7c4d;
+  --vnb-gold-ink:#9a8559;
+
+  /* editorial mood backgrounds (social / poster only) */
+  --vnb-burgundy:#5e0b14;
+  --vnb-forest:#1f3d2b;
+
+  /* semantic */
+  --vnb-yes:#025c38;
+  --vnb-no:#8b2635;
+  --vnb-error:#c0392b;
+
+  /* semantic aliases */
+  --text-body:var(--vnb-ink-deep);
+  --text-heading:var(--vnb-ink-deep);
+  --text-secondary:var(--vnb-text-secondary);
+  --text-muted:var(--vnb-text-muted);
+  --text-accent:var(--vnb-gold);
+  --text-on-dark:var(--vnb-white);
+  --surface-page:var(--vnb-white);
+  --surface-card:var(--vnb-surface-warm);
+  --surface-dark:var(--vnb-ink-deep);
+  --surface-quote:var(--vnb-surface-gold-tint);
+  --border-hairline:var(--vnb-line);
+  --border-strong:var(--vnb-ink);
+  --accent:var(--vnb-gold);
+}
