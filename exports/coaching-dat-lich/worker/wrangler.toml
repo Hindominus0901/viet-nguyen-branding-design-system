@@ -1,0 +1,13 @@
+name = "coaching-dat-lich"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+
+# wrangler d1 create coaching-leads
+# rồi dán database_id vào đây
+[[d1_databases]]
+binding = "DB"
+database_name = "coaching-leads"
+database_id = "REPLACE_AFTER_CREATE"
+
+# wrangler secret put SHEET_WEBHOOK
+# (URL web app Google Apps Script — xem sheet-apps-script.js)

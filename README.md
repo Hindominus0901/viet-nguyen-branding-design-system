@@ -14,6 +14,14 @@ Mở file đó bằng trình duyệt là chạy được ngay. Nút **Phiên b�
 
 Ba biến thể tách riêng: `variant-a.html`, `variant-b.html`, `variant-c.html`.
 
+Trang bán coaching 1-1 + form đặt lịch (folder mới, tách khỏi khoá 8 buổi):
+
+```
+exports/coaching-dat-lich/index.html
+```
+
+Ghi chú deploy Worker/D1/Sheet: [exports/coaching-dat-lich/README.md](exports/coaching-dat-lich/README.md).
+
 ## Cấu trúc
 
 ```
