@@ -1,4 +1,4 @@
-/* Copy trang bán coaching 1-1. VSL và một số số liệu case để [điền sau]. */
+/* Copy trang bán coaching 1-1. Headline kiểu King Kong; số liệu case lấy từ bản gốc, không bịa. */
 window.COACHING = {
 
   apiUrl: '', /* dán URL Worker sau khi deploy, ví dụ https://coaching-dat-lich.xxx.workers.dev */
@@ -6,14 +6,19 @@ window.COACHING = {
   assets: '../sales-page-full/assets',
 
   hero: {
-    kicker: 'Coaching 1-1 · Visual branding',
-    title: '[điền sau]',
-    vslHint: '[VSL — điền sau]',
-    cta: 'Đặt buổi audit 30 phút',
+    kicker: 'Chính thức xuất hiện tại Việt Nam',
+    title: 'Chuyên gia 10 năm ‘thả bom’ công thức 3 câu hỏi khiến khách ngừng mặc cả giá',
+    quote: 'Copy hệ thống hình ảnh mà 100+ thương hiệu doanh thu 3–100 tỷ đang dùng — case đồng hành tăng 30–2000% sau 6 tháng, không cần đổi sản phẩm, không cần thuê agency.',
+    line: 'Buổi meet này bạn được tặng 30 phút audit chiến lược hình ảnh. Trợ lý gọi xác nhận trước. Mỗi tuần chỉ nhận 4 buổi.',
+    cta: 'Nhận buổi audit miễn phí',
+    ctaPlus: '+ Bản rà feed trong 30 phút',
+    stars: '30+ video cảm nhận',
+    starsNote: 'từ chủ thương hiệu đã đi cùng',
     poster: 'img/grid/vsl-poster.avif'
   },
 
   marquee: 'Mỗi tuần chỉ nhận 4 buổi audit · Trợ lý gọi xác nhận trước · Không giữ chỗ khi mới gửi form',
+  brandMarquee: 'Thiên Mộc Hương · Nami Space · Fonci · KLJ by dulahu · Kronos · Vingo · Lencis · Thưởng Trà · Skin Lab by Chiyo · Rosea Crystal',
 
   trust: [
     { n: '100+', l: 'thương hiệu đã trực tiếp tư vấn' },
@@ -73,42 +78,53 @@ window.COACHING = {
   run: {
     kicker: 'Cách mình chạy một case',
     h2: 'Từ vấn đề thật tới giải pháp thật — không nhảy cóc vào chụp',
-    intro: 'Mỗi case mentor dài hạn đều đi cùng một đường: tìm đúng chỗ kẹt, trả lời ba câu theo thứ tự, rồi mới ra hệ thống hình ảnh. Không bắt đầu từ moodboard.',
+    intro: 'Mỗi case mentor dài hạn đi cùng một đường: tìm đúng chỗ kẹt, trả lời ba câu theo thứ tự, rồi mới ra hệ thống hình ảnh. Không bắt đầu từ moodboard. Số liệu dưới đây lấy từ case đã công bố — không bịa thêm phần trăm.',
+    featured: {
+      name: 'Spa Skin Lab by Chiyo',
+      cat: 'Spa',
+      cover: 'case-spa-01.jpg',
+      who: 'Đoan Trang — Founder',
+      metric: '+40% doanh thu',
+      problem: 'Spa đã mở sáu tháng mà khách cũ gặp ngoài đời còn hỏi “Ủa, cô mở spa rồi hả?”. Người vào trang thì thấy loạn, không đọc ra được dịch vụ đang bán.',
+      ask: 'Thương hiệu này là ai với khách cũ và khách mới? Họ sống trong không gian spa nào? Một ngày điều trị kể theo thứ tự nào — thay vì gộp một album loạn?',
+      solution: 'Ghim bài feedback giá trị nhất. Tách album theo từng mảng dịch vụ. Đổi ảnh đại diện album định kỳ. Dọn trang cá nhân. Không chạy thêm một ngày quảng cáo nào.',
+      result: 'Doanh thu tăng 40%. Tăng học phí đào tạo hai lần, mỗi lần 20% — học viên cũ vẫn đóng, khách mới vẫn chốt.'
+    },
     items: [
       {
         slug: 'fonci', name: 'Fonci', cat: 'Spa & Beauty', cover: 'fonci-10.jpg',
-        problem: 'Spa đầu tư máy móc và bác sĩ ở tầm 4–5 sao, nhưng hình ảnh online không đọc ra được chất lượng đó. Khách cũ gặp ngoài đời còn hỏi “ủa, cô mở spa rồi hả?”.',
+        problem: 'Spa đầu tư máy móc và bác sĩ tầm 4–5 sao, nhưng hình online không đọc ra được chất lượng đó — “chỉ lẹt đẹt dưới trung bình, chả bằng một nửa những gì spa thật sự có”.',
         ask: 'Thương hiệu là ai trong mắt khách cao cấp? Họ sống trong không gian nào — clinical lạnh hay spa có chất liệu? Một ngày của họ bắt đầu từ đâu trước khi bước vào giường dịch vụ?',
-        solution: 'Tách rõ thế giới của khách khỏi ảnh máy móc. Chuỗi ảnh kể một ngày điều trị thay vì ghép album dịch vụ. Ảnh đại diện và ghim được chọn lại theo đúng nhân vật.',
-        result: '[điền sau — kết quả định lượng]'
+        solution: 'Tách thế giới của khách khỏi ảnh máy móc. Chuỗi ảnh kể một ngày điều trị thay vì ghép album dịch vụ. Ảnh đại diện và ghim chọn lại theo đúng nhân vật.',
+        result: 'Founder Thu Thu Nguyễn: “Rất dễ hiểu và rất dễ áp dụng.” Case đồng hành dài hạn — feed sau định hướng nằm ở gallery phía trên.'
       },
       {
         slug: 'nami', name: 'Nami Space', cat: 'Trang sức', cover: 'nami-8.jpg',
-        problem: 'Món làm thủ công, chi tiết kỳ công khi cầm trên tay — đăng lên thì tin nhắn “sao đắt vậy em”. Giá bị so trên nền trắng.',
+        problem: 'Trang sức thủ công, chi tiết kỳ công khi cầm trên tay — đăng lên nền trắng thì khách so giá, tin nhắn kiểu “sao đắt vậy em”.',
         ask: 'Người đeo món này là ai, không phải “sang trọng”. Họ sống ở đâu — gỗ, vải, ánh sáng cửa sổ? Một ngày của họ, món trang sức xuất hiện lúc nào, không phải lúc nào cũng là ảnh sản phẩm?',
         solution: 'Đưa món ra khỏi nền trắng, đặt vào đời sống của nhân vật. Tuyến ảnh bắt buộc của ngành trang sức vẫn có, nhưng không còn là toàn bộ feed.',
-        result: '[điền sau — kết quả định lượng]'
+        result: 'Case mentor dài hạn. Feed sau ba câu hỏi nằm ở gallery — khách đọc ra thế giới, không còn đọc như hàng hoá trên nền trắng.'
       },
       {
         slug: 'tmh', name: 'Thiên Mộc Hương', cat: 'Trang sức', cover: 'tmh-9.jpg',
         problem: 'Trầm hương có câu chuyện nguyên liệu và nghi thức, nhưng feed đọc như catalog. Khách không thấy thế giới, chỉ thấy món hàng.',
         ask: 'Thương hiệu là người như thế nào khi đeo trầm? Không gian sống có mùi, có ánh sáng ra sao? Ngày của họ mở bằng nghi thức nào — không phải bằng tấm ảnh hộp?',
         solution: 'Ba câu trả lời thành bản định hướng. Ekip và chủ brand chụp cùng một chất, vì không còn brief bằng cảm giác.',
-        result: '[điền sau — kết quả định lượng]'
+        result: 'Vừa là dự án hình ảnh trực tiếp vừa mentor dài hạn. Cùng nhóm case công thức này đã đi qua — tăng 30–2000% sau 6 tháng ở các brand đồng hành.'
       },
       {
         slug: 'klj', name: 'KLJ by dulahu', cat: 'Trang sức', cover: 'klj-9.jpg',
         problem: 'Chủ brand biết hình đang lệch nhưng không gọi tên được chỗ lệch. Team làm theo gu từng người, nên ra nhiều phong cách trong một feed.',
         ask: 'KLJ là ai — một người cụ thể, không phải ba tính từ. Người đó sống ở chất liệu nào? Một ngày kể theo thứ tự nào thì team không còn phải đoán?',
-        solution: 'Bản định hướng thay brief cảm giác. Founder dẫn được team vì ba câu đã chốt. “Mọi thứ rất logic, hướng đi rõ ràng hơn rất nhiều.”',
-        result: '[điền sau — kết quả định lượng]'
+        solution: 'Bản định hướng thay brief cảm giác. Ba câu đã chốt thì founder dẫn được team, không còn sửa bốn vòng theo gu từng người.',
+        result: 'Founder Hiên Hiên: “Mọi thứ rất logic, hướng đi rõ ràng hơn rất nhiều.” Team chạy được trên một hệ thống, không còn trên cảm giác.'
       },
       {
         slug: 'kronos', name: 'Kronos Luxury Timepieces', cat: 'Đồng hồ', cover: 'kronos-8.jpg',
         problem: 'Đồng hồ cao cấp bị chụp như hàng hoá: mặt máy, ánh studio, nền sạch. Rolex không bán bằng mặt máy. Kronos cũng không nên.',
         ask: 'Người đeo Kronos là ai vào buổi chiều? Họ sống ở đâu — sân, gỗ, kim loại lạnh? Một ngày của họ, chiếc đồng hồ xuất hiện ở nhịp nào?',
         solution: 'Chuỗi ảnh đặt đồng hồ vào đời sống có thứ tự, không phải catalog chi tiết máy. Thế giới rõ thì giá không còn bị so từng thông số.',
-        result: '[điền sau — kết quả định lượng]'
+        result: 'Dự án hình ảnh trực tiếp. Cùng logic Rolex: không bán mặt máy — bán buổi chiều người đó sống trong đó. Feed sau định hướng ở gallery.'
       }
     ]
   },
@@ -145,7 +161,7 @@ window.COACHING = {
 
   sticky: {
     note: '4 buổi / tuần · trợ lý gọi xác nhận',
-    cta: 'Đặt buổi audit 30 phút'
+    cta: 'Nhận buổi audit miễn phí'
   },
 
   footer: {

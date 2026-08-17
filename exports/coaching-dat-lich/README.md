@@ -12,7 +12,7 @@ Token và ảnh lấy từ `exports/sales-page-full/` (không copy asset).
 
 | File | Việc |
 |---|---|
-| `content.js` | Headline/VSL `[điền sau]`, số slot/tuần, `apiUrl`, câu form, case mentor |
+| `content.js` | Headline, số slot/tuần, `apiUrl`, câu form, case mentor |
 | `cases.js` | 8 brand + tên file ảnh |
 
 Dán URL Worker vào `window.COACHING.apiUrl` (origin, không cần `/book`). Chưa dán thì form vẫn đi hết 9 câu; nút gửi báo chưa gắn API — không giả success.

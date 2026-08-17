@@ -32,10 +32,13 @@ function P({children, ink}) {
 }
 
 function Cta({href, loc, children}) {
+  const h = C.hero;
+  const label = children || h.cta;
   return (
-    <a href={href} data-cta onClick={() => window.trackCta && window.trackCta(loc)}
-      style={{display: 'inline-block', textDecoration: 'none', fontSize: 12, fontWeight: 700, letterSpacing: '.08em',
-        textTransform: 'uppercase', padding: '18px 32px', background: 'var(--ed-gold)', color: '#fff'}}>{children}</a>
+    <a href={href} data-cta onClick={() => window.trackCta && window.trackCta(loc)} className="hero-cta">
+      <span>{label}</span>
+      {h.ctaPlus ? <span className="hero-cta-plus">{h.ctaPlus}</span> : null}
+    </a>
   );
 }
 
@@ -58,34 +61,47 @@ function Marquee() {
 function Hero() {
   const h = C.hero;
   return (
-    <section style={{background: 'var(--ed-bone)', padding: '0 0 clamp(48px,6vw,80px)'}}>
-      <div style={{padding: 'clamp(22px,3vw,32px) ' + M, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+    <section className="hero">
+      <div className="hero-bar">
         <img src={A + '/logo-mark.png'} alt="Viet Nguyen Branding" style={{height: 34}}/>
-        <span style={{fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--ed-text-faint)'}}>{h.kicker}</span>
+        <span className="hero-bar-k">{h.kicker}</span>
       </div>
-      <div style={{padding: 'clamp(20px,4vw,40px) ' + M + ' 0', textAlign: 'center'}}>
-        <Kicker>{h.kicker}</Kicker>
-        <h1 style={{fontSize: 'clamp(26px,3.4vw,48px)', fontWeight: 700, lineHeight: 1.14, letterSpacing: '-.022em',
-          margin: '0 auto 12px', maxWidth: '18ch', color: h.title.indexOf('[') === 0 ? 'var(--ed-text-faint)' : 'var(--ed-ink)'}}>
-          {h.title}
-        </h1>
-        <p style={{fontSize: 14, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--ed-text-faint)', margin: '0 0 28px'}}>{h.vslHint}</p>
-      </div>
-      <div style={{padding: '0 ' + M}}>
-        <div style={{maxWidth: 920, margin: '0 auto', position: 'relative', background: 'var(--ed-paper)', border: '1px solid var(--ed-rule)'}}>
-          <div style={{aspectRatio: '16 / 9'}}>
-            <img src={A + '/' + h.poster} alt="" style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: .55}}/>
-          </div>
-          <div style={{position: 'absolute', inset: 0, display: 'grid', placeItems: 'center'}}>
-            <span style={{width: 74, height: 74, borderRadius: '50%', background: 'rgba(23,21,15,.55)',
-              border: '1px solid rgba(244,240,230,.5)', display: 'grid', placeItems: 'center', fontSize: 22, color: '#fff'}}>▶</span>
-          </div>
+      <div className="hero-copy">
+        <div className="hero-kicker">{h.kicker}</div>
+        <h1 className="hero-h1">{h.title}</h1>
+        <p className="hero-quote">“{h.quote}”</p>
+        <p className="hero-line">{h.line}</p>
+        <Cta href="#dat-lich" loc="hero" />
+        <div className="hero-stars">
+          <span className="hero-stars-marks" aria-hidden="true">★★★★★</span>
+          <a href="#videos">{h.stars}</a>
+          <span className="hero-stars-note">{h.starsNote}</span>
         </div>
       </div>
-      <div style={{textAlign: 'center', marginTop: 36, padding: '0 ' + M}}>
-        <Cta href="#dat-lich" loc="hero">{h.cta}</Cta>
+      <div className="hero-vsl-wrap">
+        <div className="hero-vsl">
+          <div style={{aspectRatio: '16 / 9'}}>
+            <img src={A + '/' + h.poster} alt="" style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}}/>
+          </div>
+          <div className="hero-play" aria-hidden="true"><span>▶</span></div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function BrandMarquee() {
+  const line = C.brandMarquee;
+  return (
+    <div className="vnb-mq brand-mq">
+      <div style={{display: 'inline-block', animation: 'vnb-marquee 48s linear infinite'}}>
+        {Array.from({length: 6}).map((_, i) => (
+          <span key={i} className="brand-mq-item">
+            {line}<span className="brand-mq-dot">◆</span>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -173,7 +189,7 @@ function Videos() {
   const ref = React.useRef(null);
   const nudge = d => { const el = ref.current; if (el) el.scrollBy({left: d * (el.clientWidth * .75), behavior: 'smooth'}); };
   return (
-    <Section>
+    <Section id="videos">
       <div style={{maxWidth: 1080, margin: '0 auto'}}>
         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 20, marginBottom: 28}}>
           <div>
@@ -242,16 +258,38 @@ function Mechanism() {
 
 function RunCases() {
   const B = C.run;
+  const feat = B.featured;
   return (
     <Section>
       <div style={{maxWidth: 1000, margin: '0 auto'}}>
         <Kicker>{B.kicker}</Kicker>
         <H2>{B.h2}</H2>
         <P>{B.intro}</P>
-        {B.items.map((it, i) => (
-          <article key={it.slug} style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(280px,100%),1fr))',
-            gap: 'clamp(22px,4vw,48px)', alignItems: 'start', padding: 'clamp(36px,5vw,56px) 0',
-            borderTop: '1px solid var(--ed-rule)'}}>
+        {feat ? (
+          <article className="run-feat">
+            <figure style={{margin: 0}}>
+              <img src={A + '/img/' + feat.cover} alt={feat.name} loading="lazy"
+                style={{width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block'}}/>
+              <figcaption style={{paddingTop: 12}}>
+                <div style={{fontSize: 18, fontWeight: 700}}>{feat.name}</div>
+                <div style={{fontSize: 12, letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--ed-text-faint)', marginTop: 4}}>{feat.who} · {feat.cat}</div>
+              </figcaption>
+            </figure>
+            <div>
+              <div className="run-metric">{feat.metric}</div>
+              <div className="run-lab">Vấn đề</div>
+              <P>{feat.problem}</P>
+              <div className="run-lab">Ba câu hỏi</div>
+              <P>{feat.ask}</P>
+              <div className="run-lab">Giải pháp</div>
+              <P>{feat.solution}</P>
+              <div className="run-lab">Kết quả</div>
+              <P>{feat.result}</P>
+            </div>
+          </article>
+        ) : null}
+        {B.items.map(it => (
+          <article key={it.slug} className="run-item">
             <figure style={{margin: 0}}>
               <img src={A + '/img/case/' + it.cover} alt={it.name} loading="lazy"
                 style={{width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block', border: '1px solid var(--ed-rule)'}}/>
@@ -261,13 +299,14 @@ function RunCases() {
               </figcaption>
             </figure>
             <div>
-              <div style={{fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--ed-gold)', marginBottom: 8}}>Vấn đề</div>
+              <div className="run-lab">Vấn đề</div>
               <P>{it.problem}</P>
-              <div style={{fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--ed-gold)', margin: '22px 0 8px'}}>Ba câu hỏi</div>
+              <div className="run-lab">Ba câu hỏi</div>
               <P>{it.ask}</P>
-              <div style={{fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--ed-gold)', margin: '22px 0 8px'}}>Giải pháp</div>
+              <div className="run-lab">Giải pháp</div>
               <P>{it.solution}</P>
-              <div style={{fontSize: 15, fontWeight: 600, color: it.result.indexOf('[') === 0 ? 'var(--ed-text-faint)' : 'var(--ed-text)', marginTop: 8}}>{it.result}</div>
+              <div className="run-lab">Kết quả</div>
+              <P>{it.result}</P>
             </div>
           </article>
         ))}
@@ -350,6 +389,7 @@ function Page() {
       <Sticky />
       <Marquee />
       <Hero />
+      <BrandMarquee />
       <TrustBar />
       <CaseGalleries />
       <Quotes />
