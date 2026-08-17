@@ -17,6 +17,7 @@ a{color:var(--ed-gold);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--ed-ink)}
 #root a[data-cta],#root a[href^="#"]{color:inherit}
 #root a.hero-cta{color:#fff}
+#root a.hero-cta:hover{color:#fff}
 :focus-visible{outline:1px solid var(--ed-gold);outline-offset:3px}
 button{font-family:inherit}
 .page-pad{padding-bottom:88px}
