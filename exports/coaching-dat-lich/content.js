@@ -14,7 +14,9 @@ window.COACHING = {
     ctaPlus: '+ Bản rà feed trong 30 phút',
     stars: '30+ video cảm nhận',
     starsNote: 'từ chủ thương hiệu đã đi cùng',
-    poster: 'img/grid/vsl-poster.avif'
+    poster: 'img/grid/vsl-poster.avif',
+    vslNote: 'Video sẽ được gắn vào khung này.',
+    bar: 'Coaching 1-1'
   },
 
   marquee: 'Mỗi tuần chỉ nhận 4 buổi audit · Trợ lý gọi xác nhận trước · Không giữ chỗ khi mới gửi form',
@@ -60,7 +62,7 @@ window.COACHING = {
   },
 
   mechanism: {
-    kicker: 'Unit mechanism',
+    kicker: 'Cơ chế',
     h2: 'Ba câu hỏi, và vì sao thứ tự lại quan trọng',
     intro: [
       'Vấn đề không phải tấm ảnh xấu. Vấn đề là chưa trả lời xong ba câu này — theo đúng thứ tự — nên mọi quyết định hình ảnh phía sau đều là đoán.',
@@ -78,7 +80,7 @@ window.COACHING = {
   run: {
     kicker: 'Cách mình chạy một case',
     h2: 'Từ vấn đề thật tới giải pháp thật — không nhảy cóc vào chụp',
-    intro: 'Mỗi case mentor dài hạn đi cùng một đường: tìm đúng chỗ kẹt, trả lời ba câu theo thứ tự, rồi mới ra hệ thống hình ảnh. Không bắt đầu từ moodboard. Số liệu dưới đây lấy từ case đã công bố — không bịa thêm phần trăm.',
+    intro: 'Mỗi case mentor dài hạn đi cùng một đường: tìm đúng chỗ kẹt, trả lời ba câu theo thứ tự, rồi mới ra hệ thống hình ảnh. Không bắt đầu từ moodboard.',
     featured: {
       name: 'Spa Skin Lab by Chiyo',
       cat: 'Spa',
@@ -139,11 +141,15 @@ window.COACHING = {
     submit: 'Gửi đăng ký',
     sending: 'Đang gửi…',
     enterHint: 'Nhấn Enter để tiếp',
+    submitHint: 'Chọn xong, nhấn gửi',
     otherLabel: 'Ghi rõ giúp mình',
     otherPh: 'Một câu là đủ',
     thanksTitle: 'Đã nhận. Trợ lý sẽ gọi để xác nhận.',
     thanksBody: 'Đừng tự vào calendar. Chỗ chỉ được giữ sau cuộc gọi. Nếu máy lỡ, mình gọi lại trong khung giờ bạn chọn.',
-    errorApi: 'Trang chưa gắn địa chỉ gửi form (apiUrl). Điền URL Worker vào content.js rồi thử lại.',
+    heldTitle: 'Đã điền đủ. Đăng ký online đang được gắn.',
+    heldBody: 'Chín câu đã đủ. Kênh nhận form sẽ mở khi hệ thống sẵn. Nhắn Messenger để trợ lý gọi xác nhận sớm — đừng tự vào calendar.',
+    heldCta: { x: 'Nhắn Messenger', h: 'https://m.me/vietnguyenhuu' },
+    errorApi: 'Kênh nhận form đang được gắn. Nhắn Messenger để trợ lý gọi xác nhận.',
     errorNet: 'Gửi chưa tới. Kiểm tra mạng hoặc thử lại — thông tin bạn nhập vẫn còn.',
     errorVal: 'Điền nốt câu này rồi mình sang câu tiếp.',
     steps: [

@@ -63,8 +63,8 @@ function Hero() {
   return (
     <section className="hero">
       <div className="hero-bar">
-        <img src={A + '/logo-mark.png'} alt="Viet Nguyen Branding" style={{height: 34}}/>
-        <span className="hero-bar-k">{h.kicker}</span>
+        <a href="#top" aria-label="Về đầu trang"><img src={A + '/logo-mark.png'} alt="Viet Nguyen Branding" style={{height: 34}}/></a>
+        <span className="hero-bar-k">{h.bar || h.kicker}</span>
       </div>
       <div className="hero-copy">
         <div className="hero-kicker">{h.kicker}</div>
@@ -85,6 +85,7 @@ function Hero() {
           </div>
           <div className="hero-play" aria-hidden="true"><span>▶</span></div>
         </div>
+        {h.vslNote ? <p className="hero-vsl-note">{h.vslNote}</p> : null}
       </div>
     </section>
   );
@@ -107,7 +108,7 @@ function BrandMarquee() {
 
 function TrustBar() {
   return (
-    <div style={{background: 'var(--ed-ink)', padding: '0 ' + M + ' clamp(44px,5vw,64px)'}}>
+    <div style={{background: 'var(--ed-ink)', padding: 'clamp(36px,4vw,52px) ' + M + ' clamp(44px,5vw,64px)'}}>
       <div style={{maxWidth: 1080, margin: '0 auto', display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 1, background: 'rgba(244,240,230,.14)'}}>
         {C.trust.map((s, i) => (
@@ -137,7 +138,7 @@ function CaseGalleries() {
           {list.map(x => {
             const on = x.slug === b.slug;
             return (
-              <button key={x.slug} type="button" data-tab="brand" onClick={() => setSlug(x.slug)}
+              <button key={x.slug} type="button" data-tab="brand" aria-pressed={on ? 'true' : 'false'} onClick={() => setSlug(x.slug)}
                 style={{padding: '14px 18px', fontSize: 12, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase',
                   fontFamily: 'inherit', cursor: 'pointer', background: on ? 'var(--ed-ink)' : 'transparent',
                   color: on ? 'var(--ed-bone)' : 'var(--ed-text)', border: '1px solid ' + (on ? 'var(--ed-ink)' : 'var(--ed-rule)')}}>
@@ -152,7 +153,7 @@ function CaseGalleries() {
         </div>
         <div key={b.slug} data-noreveal="1" style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(280px,100%),1fr))', gap: 14}}>
           {b.imgs.map((f, i) => (
-            <img key={i} src={A + '/img/case/' + f} alt={b.name} loading="lazy"
+            <img key={i} src={A + '/img/case/' + f} alt={b.name + ' — ' + (i + 1)} loading="lazy"
               style={{width: '100%', height: 'auto', display: 'block', border: '1px solid var(--ed-rule)',
                 opacity: 0, animation: 'vnb-fade-up .28s ease-out forwards', animationDelay: Math.min(i, 6) * 20 + 'ms'}}/>
           ))}
@@ -191,10 +192,10 @@ function Videos() {
   return (
     <Section id="videos">
       <div style={{maxWidth: 1080, margin: '0 auto'}}>
-        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 20, marginBottom: 28}}>
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 20, marginBottom: 28, flexWrap: 'wrap'}}>
           <div>
             <Kicker>{C.videos.kicker}</Kicker>
-            <H2 style={{margin: 0}}>{C.videos.h2}</H2>
+            <h2 className="vid-h2">{C.videos.h2}</h2>
           </div>
           <div style={{display: 'flex', gap: 10}}>
             {[['‹', -1], ['›', 1]].map(([t, d]) => (
@@ -204,17 +205,16 @@ function Videos() {
             ))}
           </div>
         </div>
-        <div ref={ref} style={{display: 'flex', gap: 14, overflowX: 'auto', scrollSnapType: 'x mandatory', paddingBottom: 8}}>
+        <div ref={ref} className="vid-row">
           {C.videos.items.map(v => (
-            <a key={v.id} href={'https://www.youtube.com/watch?v=' + v.id} target="_blank" rel="noopener"
-              style={{textDecoration: 'none', color: 'inherit', flex: '0 0 clamp(220px,24vw,280px)', scrollSnapAlign: 'start'}}>
-              <div style={{position: 'relative'}}>
-                <img src={'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'} alt="" loading="lazy"
-                  style={{width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block'}}/>
-                <span style={{position: 'absolute', right: 8, bottom: 8, background: 'rgba(20,18,16,.8)', color: '#fff',
-                  fontSize: 11, padding: '3px 7px', letterSpacing: '.06em'}}>{v.d}</span>
+            <a key={v.id} href={'https://www.youtube.com/watch?v=' + v.id} target="_blank" rel="noopener noreferrer"
+              className="vid-card">
+              <div className="vid-thumb">
+                <img src={'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'} alt="" loading="lazy"/>
+                <span className="vid-play" aria-hidden="true">▶</span>
+                <span className="vid-dur">{v.d}</span>
               </div>
-              <div style={{fontSize: 13, fontWeight: 600, lineHeight: 1.4, paddingTop: 9}}>{v.name}</div>
+              <div className="vid-name">{v.name}</div>
             </a>
           ))}
         </div>
@@ -242,7 +242,7 @@ function Mechanism() {
                 <P>{q.body}</P>
               </div>
               <div style={{order: i % 2 ? 1 : 2}}>
-                <img src={A + '/' + q.img} alt="" loading="lazy"
+                <img src={A + '/' + q.img} alt={'Bước ' + q.n + ': ' + q.q} loading="lazy"
                   style={{width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', display: 'block'}}/>
               </div>
             </div>
@@ -321,7 +321,7 @@ function Booking() {
     <Section tone="paper" id="dat-lich">
       <div style={{maxWidth: 720, margin: '0 auto'}}>
         <Kicker>{C.form.kicker}</Kicker>
-        <Form />
+        {Form ? <Form /> : <p style={{fontSize: 17, color: 'var(--ed-text-secondary)'}}>Đang tải form…</p>}
       </div>
     </Section>
   );
@@ -330,19 +330,30 @@ function Booking() {
 function Sticky() {
   const [show, setShow] = React.useState(false);
   React.useEffect(() => {
-    const on = () => setShow(window.scrollY > 520);
+    const on = () => {
+      const form = document.getElementById('dat-lich');
+      let overForm = false;
+      if (form) {
+        const r = form.getBoundingClientRect();
+        overForm = r.top < window.innerHeight - 72 && r.bottom > 96;
+      }
+      setShow(window.scrollY > 480 && !overForm);
+    };
     on();
     window.addEventListener('scroll', on, {passive: true});
-    return () => window.removeEventListener('scroll', on);
+    window.addEventListener('resize', on);
+    return () => {
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+    };
   }, []);
   return (
     <div className={'sticky' + (show ? ' on' : '')}>
-      <div style={{color: 'var(--ed-text-on-dark)', fontSize: 13, lineHeight: 1.4}}>
-        <strong style={{fontWeight: 700}}>Audit chiến lược 30 phút</strong>
-        <span style={{color: 'var(--ed-text-on-dark-dim)', marginLeft: 10}}>{C.sticky.note}</span>
+      <div className="sticky-copy">
+        <strong>Audit chiến lược 30 phút</strong>
+        <span>{C.sticky.note}</span>
       </div>
-      <a href="#dat-lich" data-cta style={{textDecoration: 'none', fontSize: 12, fontWeight: 700, letterSpacing: '.08em',
-        textTransform: 'uppercase', padding: '14px 24px', background: 'var(--ed-gold)', color: '#fff'}}>{C.sticky.cta}</a>
+      <a href="#dat-lich" data-cta className="sticky-cta">{C.sticky.cta}</a>
     </div>
   );
 }
@@ -360,7 +371,7 @@ function Footer() {
           <div>
             <div style={{fontSize: 12, letterSpacing: '.2em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--ed-text-faint)', marginBottom: 18}}>Liên hệ</div>
             {f.contact.map((it, j) => (
-              <a key={j} href={it.h} target="_blank" rel="noopener"
+              <a key={j} href={it.h} target="_blank" rel="noopener noreferrer"
                 style={{display: 'block', fontSize: 18, lineHeight: 1.5, color: 'var(--ed-text-body)', textDecoration: 'none', padding: '8px 0'}}>{it.x}</a>
             ))}
           </div>
@@ -385,7 +396,7 @@ function Footer() {
 
 function Page() {
   return (
-    <div className="page-pad">
+    <div className="page-pad" id="top">
       <Sticky />
       <Marquee />
       <Hero />
@@ -407,4 +418,11 @@ window.trackCta = window.trackCta || function (loc) {
   try { if (window.gtag) window.gtag('event', 'coaching_cta', {loc: loc}); } catch (e) {}
 };
 
-ReactDOM.createRoot(document.getElementById('root')).render(<Page />);
+(function boot(n) {
+  if (window.CoachingForm && window.ReactDOM && document.getElementById('root')) {
+    ReactDOM.createRoot(document.getElementById('root')).render(<Page />);
+    return;
+  }
+  if (n > 80) return;
+  setTimeout(function () { boot(n + 1); }, 50);
+})(0);

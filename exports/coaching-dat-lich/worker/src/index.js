@@ -27,6 +27,14 @@ function clean(s) {
   return String(s == null ? '' : s).trim().slice(0, 500);
 }
 
+function normPhone(s) {
+  let t = String(s == null ? '' : s).replace(/[\s.\-()]/g, '');
+  if (t.indexOf('0084') === 0) t = t.slice(2);
+  if (t.indexOf('+84') === 0) t = '0' + t.slice(3);
+  else if (t.indexOf('84') === 0 && t.length >= 11) t = '0' + t.slice(2);
+  return t;
+}
+
 function validate(b) {
   const out = {};
   for (let i = 0; i < KEYS.length; i++) {
@@ -34,10 +42,10 @@ function validate(b) {
     out[k] = clean(b[k]);
     if (!out[k]) return { error: 'Thiếu trường: ' + k };
   }
-  const phone = out.phone.replace(/[\s.-]/g, '');
-  if (!/^(0|\+84)[0-9]{8,10}$/.test(phone)) return { error: 'Số điện thoại không hợp lệ' };
+  const phone = normPhone(out.phone);
+  if (!/^0[0-9]{9}$/.test(phone)) return { error: 'Số điện thoại không hợp lệ' };
   out.phone = phone;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out.email)) return { error: 'Email không hợp lệ' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(out.email)) return { error: 'Email không hợp lệ' };
   if (out.name.length < 2 || out.brand.length < 2) return { error: 'Tên hoặc thương hiệu quá ngắn' };
   return { ok: out };
 }

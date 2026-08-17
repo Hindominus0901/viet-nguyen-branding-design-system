@@ -14,10 +14,11 @@ function coachingMotion() {
   });
 }
 
-(function wait() {
+(function wait(n) {
   if (document.getElementById('root') && document.getElementById('root').childNodes.length) {
     coachingMotion();
     return;
   }
-  setTimeout(wait, 120);
-})();
+  if (n > 80) return;
+  setTimeout(function () { wait(n + 1); }, 120);
+})(0);

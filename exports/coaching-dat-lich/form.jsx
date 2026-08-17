@@ -1,4 +1,20 @@
-/* Form đặt lịch — từng câu một, bắt buộc điền hết, POST lên Worker. */
+/* Form đặt lịch — từng câu một, bắt buộc điền hết. */
+function normPhone(s) {
+  var t = String(s || '').replace(/[\s.\-()]/g, '');
+  if (t.indexOf('0084') === 0) t = t.slice(2);
+  if (t.indexOf('+84') === 0) t = '0' + t.slice(3);
+  else if (t.indexOf('84') === 0 && t.length >= 11) t = '0' + t.slice(2);
+  return t;
+}
+
+function validPhone(s) {
+  return /^0[0-9]{9}$/.test(normPhone(s));
+}
+
+function validEmail(s) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '').trim());
+}
+
 function CoachingForm() {
   const C = window.COACHING;
   const F = C.form;
@@ -9,20 +25,31 @@ function CoachingForm() {
   const [err, setErr] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   const [done, setDone] = React.useState(false);
+  const [held, setHeld] = React.useState(false);
   const inputRef = React.useRef(null);
+  const timerRef = React.useRef(null);
   const step = steps[i];
   const total = steps.length;
 
+  function clearTimer() {
+    if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; }
+  }
+
   React.useEffect(() => {
+    clearTimer();
     setErr('');
     const v = vals[steps[i].key] || '';
     setOther(v.indexOf('Khác:') === 0 ? v.slice(5).trim() : '');
-    const t = setTimeout(() => { if (inputRef.current) inputRef.current.focus(); }, 80);
-    return () => clearTimeout(t);
+    const t = setTimeout(function () { if (inputRef.current) inputRef.current.focus(); }, 80);
+    return function () { clearTimeout(t); clearTimer(); };
   }, [i]);
 
   function setVal(k, v) {
-    setVals(prev => Object.assign({}, prev, { [k]: v }));
+    setVals(function (prev) {
+      const next = Object.assign({}, prev);
+      next[k] = v;
+      return next;
+    });
   }
 
   function currentValue() {
@@ -37,13 +64,14 @@ function CoachingForm() {
   function valid() {
     const v = currentValue();
     if (!v) return false;
-    if (step.type === 'tel') return /^(0|\+84)[0-9]{8,10}$/.test(v.replace(/[\s.-]/g, ''));
-    if (step.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (step.type === 'tel') return validPhone(v);
+    if (step.type === 'email') return validEmail(v);
     if (step.type === 'text') return v.length >= 2;
     return true;
   }
 
-  function goNext() {
+  function goNext(e) {
+    if (e) e.preventDefault();
     if (busy) return;
     if (!valid()) { setErr(F.errorVal); return; }
     const v = currentValue();
@@ -54,20 +82,20 @@ function CoachingForm() {
   }
 
   function goBack() {
-    if (i === 0) return;
+    if (i === 0 || busy) return;
+    clearTimer();
     setErr('');
     setI(i - 1);
   }
 
   function pick(opt) {
     if (busy) return;
+    clearTimer();
     setVal(step.key, opt);
     setErr('');
     if (opt === 'Khác') return;
-    setTimeout(() => {
-      if (i < total - 1) setI(i + 1);
-      else submit(Object.assign({}, vals, { [step.key]: opt }));
-    }, 180);
+    if (i >= total - 1) return;
+    timerRef.current = setTimeout(function () { setI(i + 1); }, 200);
   }
 
   function onKey(e) {
@@ -80,13 +108,13 @@ function CoachingForm() {
   function submit(payload) {
     if (busy) return;
     const api = (C.apiUrl || '').trim();
-    if (!api) { setErr(F.errorApi); return; }
+    if (!api) { setHeld(true); return; }
     setBusy(true);
     setErr('');
     const body = {
       name: payload.name,
-      phone: payload.phone.replace(/[\s.-]/g, ''),
-      email: payload.email,
+      phone: normPhone(payload.phone),
+      email: payload.email.trim(),
       brand: payload.brand,
       industry: payload.industry,
       revenue: payload.revenue,
@@ -102,7 +130,7 @@ function CoachingForm() {
     }).then(function (r) {
       return r.text().then(function (t) {
         var j = {};
-        try { j = t ? JSON.parse(t) : {}; } catch (e) {}
+        try { j = t ? JSON.parse(t) : {}; } catch (err2) {}
         return { ok: r.ok, j: j };
       });
     }).then(function (res) {
@@ -115,11 +143,16 @@ function CoachingForm() {
     });
   }
 
-  if (done) {
+  if (done || held) {
     return (
       <div className="cf-done">
-        <h3>{F.thanksTitle}</h3>
-        <p>{F.thanksBody}</p>
+        <h3>{held ? F.heldTitle : F.thanksTitle}</h3>
+        <p>{held ? F.heldBody : F.thanksBody}</p>
+        {held && F.heldCta ? (
+          <a className="hero-cta" href={F.heldCta.h} target="_blank" rel="noopener noreferrer" style={{marginTop: 28}}>
+            <span>{F.heldCta.x}</span>
+          </a>
+        ) : null}
       </div>
     );
   }
@@ -127,9 +160,10 @@ function CoachingForm() {
   const raw = vals[step.key] || '';
   const selected = raw.indexOf('Khác:') === 0 ? 'Khác' : raw;
   const showOther = step.allowOther && selected === 'Khác';
+  const last = i === total - 1;
 
   return (
-    <div className="cf">
+    <form className="cf" onSubmit={goNext} noValidate>
       <div className="cf-gift">
         <h3>{F.h2}</h3>
         <p>{F.gift}</p>
@@ -139,36 +173,39 @@ function CoachingForm() {
         <span>Câu {i + 1} / {total}</span>
         <span>Bắt buộc điền hết</span>
       </div>
-      <div className="cf-bar"><i style={{width: ((i + (valid() ? 1 : 0)) / total * 100) + '%'}}></i></div>
+      <div className="cf-bar" aria-hidden="true"><i style={{width: ((i + (valid() ? 1 : 0)) / total * 100) + '%'}}></i></div>
       <h3 className="cf-q" key={step.key}>{step.q}</h3>
       {step.type === 'choice' ? (
         <div>
-          <div className="cf-chips">
+          <div className="cf-chips" role="group" aria-label={step.q}>
             {step.options.concat(step.allowOther ? ['Khác'] : []).map(opt => (
               <button key={opt} type="button" className="cf-chip" data-on={selected === opt ? '1' : '0'}
+                aria-pressed={selected === opt ? 'true' : 'false'}
                 onClick={() => pick(opt)}>{opt}</button>
             ))}
           </div>
           {showOther ? (
             <input ref={inputRef} className="cf-field" style={{marginTop: 22}} placeholder={F.otherPh}
-              value={other} onChange={e => setOther(e.target.value)} onKeyDown={onKey} />
+              value={other} onChange={e => { setOther(e.target.value); setErr(''); }} onKeyDown={onKey} />
           ) : null}
         </div>
       ) : (
-        <input ref={inputRef} className="cf-field" type={step.type === 'email' ? 'email' : step.type === 'tel' ? 'tel' : 'text'}
+        <input ref={inputRef} className="cf-field"
+          type={step.type === 'email' ? 'email' : step.type === 'tel' ? 'tel' : 'text'}
           inputMode={step.inputMode || 'text'} autoComplete={step.auto || 'off'} placeholder={step.ph || ''}
           value={selected} onChange={e => { setVal(step.key, e.target.value); setErr(''); }} onKeyDown={onKey} />
       )}
-      <div className="cf-err">{err}</div>
+      <div className="cf-err" role="alert" aria-live="polite">{err}</div>
       <div className="cf-nav">
         <button type="button" className="cf-btn cf-btn-ghost" onClick={goBack} disabled={i === 0 || busy}>{F.back}</button>
-        <span className="cf-hint">{step.type === 'choice' && !showOther ? '' : F.enterHint}</span>
-        <button type="button" className="cf-btn cf-btn-gold" onClick={goNext} disabled={busy}>
-          {busy ? F.sending : (i === total - 1 ? F.submit : F.next)}
+        <span className="cf-hint">{step.type === 'choice' && !showOther && !last ? '' : (last ? F.submitHint : F.enterHint)}</span>
+        <button type="submit" className="cf-btn cf-btn-gold" disabled={busy}>
+          {busy ? F.sending : (last ? F.submit : F.next)}
         </button>
       </div>
-    </div>
+    </form>
   );
 }
 
 window.CoachingForm = CoachingForm;
+window.COACHING_FORM_TEST = { normPhone: normPhone, validPhone: validPhone, validEmail: validEmail };

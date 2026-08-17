@@ -15,7 +15,7 @@ Token và ảnh lấy từ `exports/sales-page-full/` (không copy asset).
 | `content.js` | Headline, số slot/tuần, `apiUrl`, câu form, case mentor |
 | `cases.js` | 8 brand + tên file ảnh |
 
-Dán URL Worker vào `window.COACHING.apiUrl` (origin, không cần `/book`). Chưa dán thì form vẫn đi hết 9 câu; nút gửi báo chưa gắn API — không giả success.
+Dán URL Worker vào `window.COACHING.apiUrl` (origin, không cần `/book`). Chưa dán thì đi hết 9 câu sẽ ra màn “đăng ký online đang được gắn” + nút Messenger — không giả là đã giữ chỗ.
 
 ## Form → D1 → Sheet
 
